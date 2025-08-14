@@ -1,0 +1,133 @@
+"use client"
+
+import { Facebook, Instagram, Mail, Phone, Youtube } from "lucide-react"
+import Image from "next/image"
+import { useLanguage } from "@/context/language-context"
+
+const footerTranslations = {
+  dari: {
+    followUs: "ما را دنبال کنید",
+    contactUs: "تماس با ما",
+    description:
+      "افغان کار اولین و بزرگترین پلتفرم بازار آنلاین برای خرید و فروش موتر (مشتری به مشتری) در افغانستان! آسان و رایگان!",
+    copyright: "© 2025 Afghan Car. All rights reserved.",
+  },
+  pashto: {
+    followUs: "موږ تعقیب کړئ",
+    contactUs: "له موږ سره اړیکه ونیسئ",
+    description:
+      "افغان کار په افغانستان کې د موټرو د پېر او پلور لپاره لومړنی او تر ټولو لوی آنلاین بازار (پیرودونکي ته پیرودونکي)! اسانه او وړیا!",
+    copyright: "© 2025 افغان کار. ټول حقوق خوندي دي.",
+  },
+  english: {
+    followUs: "Follow Us",
+    contactUs: "Contact Us",
+    description:
+      "Afghan Car is the first and largest online marketplace platform for buying and selling cars (C2C) in Afghanistan! Easy and Free!",
+    copyright: "© 2025 Afghan Car. All rights reserved.",
+  },
+}
+
+export default function Footer() {
+  const { currentLang } = useLanguage()
+  const t = footerTranslations[currentLang]
+
+  return (
+    <footer className="bg-[#010101] text-white py-16 px-4">
+      <div className="max-w-6xl mx-auto">
+        <div className="grid md:grid-cols-3 gap-12">
+          {/* Left - Social Media Section */}
+          <div className="text-center">
+            {" "}
+            {/* Removed md:text-left to always center */}
+            <h4 className="text-xl font-bold mb-6" dir={currentLang === "english" ? "ltr" : "rtl"}>
+              {t.followUs}
+            </h4>
+            <div className="flex justify-center gap-4 flex-wrap">
+              {" "}
+              {/* Removed md:justify-start to always center */}
+              <a
+                href="https://www.facebook.com/AfghanCarApp/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-12 h-12 bg-gray-800 rounded-full flex items-center justify-center hover:bg-[#bf4251] transition-colors"
+              >
+                <Facebook className="w-6 h-6" />
+              </a>
+              <a
+                href="https://www.instagram.com/afghancarapp/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-12 h-12 bg-gray-800 rounded-full flex items-center justify-center hover:bg-[#bf4251] transition-colors"
+              >
+                <Instagram className="w-6 h-6" />
+              </a>
+              <a
+                href="#"
+                className="w-12 h-12 bg-gray-800 rounded-full flex items-center justify-center hover:bg-[#bf4251] transition-colors"
+              >
+                <Youtube className="w-6 h-6" />
+              </a>
+              <a
+                href="#"
+                className="w-12 h-12 bg-gray-800 rounded-full flex items-center justify-center hover:bg-[#bf4251] transition-colors"
+              >
+                <svg className="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z" />
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          {/* Center - Contact Section */}
+          <div className="text-center">
+            <h4 className="text-xl font-bold mb-6" dir={currentLang === "english" ? "ltr" : "rtl"}>
+              {t.contactUs}
+            </h4>
+            <div className="space-y-4">
+              <a
+                href="mailto:support@afghancar.com"
+                className="flex items-center justify-center gap-3 text-gray-300 hover:text-[#bf4251] transition-colors"
+              >
+                <Mail className="w-5 h-5" />
+                <span>support@afghancar.com</span>
+              </a>
+              <a
+                href="https://wa.me/93796610696"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center justify-center gap-3 text-gray-300 hover:text-[#bf4251] transition-colors"
+              >
+                <Phone className="w-5 h-5" />
+                <span dir="ltr">+93 79 661 0696</span>
+              </a>
+            </div>
+          </div>
+
+          {/* Right - Brand Section */}
+          <div className="text-center md:text-right">
+            <div className="flex justify-center md:justify-end mb-6">
+              <Image
+                src="/images/afghancar-logo.jpg"
+                alt="Afghan Car Logo"
+                width={64}
+                height={64}
+                className="rounded-2xl"
+              />
+            </div>
+            <h3 className="text-2xl font-bold mb-4" dir={currentLang === "english" ? "ltr" : "rtl"}>
+              Afghan Car - افغان کار
+            </h3>
+            <p className="text-gray-300 leading-relaxed" dir={currentLang === "english" ? "ltr" : "rtl"}>
+              {t.description}
+            </p>
+          </div>
+        </div>
+
+        <div className="border-t border-gray-800 mt-12 pt-8 text-center">
+          <p className="text-gray-400">{t.copyright}</p>
+        </div>
+      </div>
+    </footer>
+  )
+}
